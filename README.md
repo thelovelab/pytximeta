@@ -1,5 +1,9 @@
 # pytximeta
 
+[![test](https://github.com/thelovelab/pytximeta/actions/workflows/test.yaml/badge.svg)](https://github.com/thelovelab/pytximeta/actions/workflows/test.yaml)
+
+Documentation: <https://pytximeta.readthedocs.io> (once the Read the Docs project is set up).
+
 A partial Python port of [tximeta](https://github.com/thelovelab/tximeta): import
 transcript quantification, identify the reference transcriptome by its sequence digest,
 and attach transcript metadata. Results are [AnnData](https://anndata.readthedocs.io)
@@ -91,6 +95,9 @@ python3 -m venv .venv
 .venv/bin/pip install -e ../pytximport -e ../PyDESeq2 -e ".[test]"
 .venv/bin/python -m pytest              # offline tests
 .venv/bin/python -m pytest -m network   # downloads the GENCODE v48 GTF
+.venv/bin/pip install -e ".[doc]"
+.venv/bin/sphinx-build -M html docs docs/_build -W   # docs
+.venv/bin/python dev/make_tutorial.py                # re-run the tutorial notebook
 ```
 
 Real-data tests use tximportData's oarfish files. Set `TXIMPORTDATA` to the package's `inst/extdata` directory.

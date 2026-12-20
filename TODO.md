@@ -24,31 +24,16 @@
 - [ ] piscem support in `import_data`.
 
 ## Docs (Read the Docs)
-Planned setup, following scverse/PyDESeq2 conventions:
-- [ ] `docs/` with Sphinx:
-  - `myst-parser` / `myst-nb`
-  - `sphinx.ext.autosummary` + `numpydoc` (the docstrings are already numpydoc style)
-  - `sphinx-autodoc-typehints`
-  - `sphinx-book-theme`, or `scverse-doc` to match PyDESeq2
-- [ ] Pages:
-  - `index.md`: include the README
-  - `api.md`: autosummary of the public functions
-  - `tutorial.ipynb`: the oarfish example → inspect → link novel → update → summarize → PyDESeq2
-  - `registries.md`: how digests, linked registries and the cache work
-  - `changelog.md`
-- [ ] Tutorial data: Read the Docs builders don't have tximportData, and downloading the GENCODE GTF in a build is slow. Commit the notebook with its outputs already run, and set `nb_execution_mode = "off"`; re-run it locally before each release. Alternatively, host a small test dataset (e.g. on Zenodo) and have the tutorial download it.
-- [ ] `[project.optional-dependencies] doc = [...]` and `.readthedocs.yaml`:
-  - `build.os: ubuntu-24.04`
-  - `python: "3.12"`
-  - `python.install: [{method: pip, path: ., extra_requirements: [doc]}]`
-  - `sphinx.configuration: docs/conf.py`
-  - `fail_on_warning: true`
+Set up with `scverse-doc` (as in PyDESeq2): `docs/`, `.readthedocs.yaml`, and the `doc` extra. The tutorial (`docs/tutorial.ipynb`) is committed with its outputs, because Read the Docs doesn't execute notebooks. Re-run it with `python dev/make_tutorial.py` when the API changes.
 - [ ] Import `thelovelab/pytximeta` on readthedocs.org, turn on PR preview builds, and add a docs badge to the README.
+- [ ] Optional: host a small example dataset (e.g. on Zenodo), so the tutorial can run anywhere and be executed in the docs build.
+- [ ] Add a logo/favicon (`docs/_static`) and social cards.
 
 ## Infrastructure
-- [ ] GitHub Actions:
-  - offline `pytest` on Python 3.11–3.13, with both pandas 2.x and 3.x
-  - the network test (`-m network`) weekly or on manual trigger, with the GTF cached
+- [x] GitHub Actions (`.github/workflows/test.yaml`):
+  - offline tests on Python 3.11 + pandas 2, and Python 3.13 + pandas 2 and 3
+  - a docs build that treats warnings as errors
+- [ ] CI for the real-data/network tests. These need tximportData's oarfish files: either fetch the files from Bioconductor git in CI, or use the hosted example dataset above. Run them weekly or on manual trigger, with the GTF cached.
 - [ ] `ruff` + pre-commit; type checking.
 - [ ] Version from git tags (`hatch-vcs`); release to PyPI, then bioconda.
 - [ ] `CITATION.cff`, pointing to the tximeta paper.

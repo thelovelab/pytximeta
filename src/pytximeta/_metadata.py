@@ -10,6 +10,7 @@ import anndata as ad
 import numpy as np
 import pandas as pd
 
+from ._dtypes import STR_DTYPE, na_str, to_str
 from ._gtf import get_txps_from_txome
 from ._logging import message
 from ._metainfo import INDEX_NAMES, digests_from_quant_info
@@ -88,24 +89,22 @@ def inspect_digests(
     out = pd.DataFrame(rows)
     for c in ("index", "source", "organism", "release", "genome", "small_digest", "digest"):
         if c in out.columns:
-            out[c] = out[c].astype("string")
+            out[c] = to_str(out[c])
     for c in ("linked_txome", "linked_txp_data"):
         out[c] = out[c].astype("boolean")
     return out
 
 
 def _nullable(s: pd.Series) -> pd.Series:
-    """Cast to a pandas nullable dtype, so that NA-initialized columns write to h5ad."""
+    """Cast to a dtype with a missing value (Int64, boolean, float, str), and that writes to h5ad."""
     if pd.api.types.is_bool_dtype(s):
         return s.astype("boolean")
     if pd.api.types.is_integer_dtype(s):
         return s.astype("Int64")
     if pd.api.types.is_float_dtype(s):
         return s.astype("float64")
-    if isinstance(s.dtype, pd.CategoricalDtype):
-        return s.astype("string")
-    if pd.api.types.is_object_dtype(s) or pd.api.types.is_string_dtype(s):
-        return s.astype("string")
+    if isinstance(s.dtype, pd.CategoricalDtype) or pd.api.types.is_object_dtype(s) or pd.api.types.is_string_dtype(s):
+        return to_str(s)
     return s
 
 
@@ -114,15 +113,16 @@ def _merge_txp_data(var: pd.DataFrame, to_add: pd.DataFrame, row_idx: np.ndarray
     for col in to_add.columns:
         values = _nullable(to_add[col]).to_numpy()
         if col not in var.columns:
-            var[col] = pd.Series(pd.NA, index=var.index, dtype=_nullable(to_add[col]).dtype)
+            dtype = _nullable(to_add[col]).dtype
+            var[col] = na_str(var.index) if dtype == STR_DTYPE else pd.Series(pd.NA, index=var.index, dtype=dtype)
         try:
             var.iloc[row_idx, var.columns.get_loc(col)] = values
         except (TypeError, ValueError):
             # incompatible types across sources (e.g. int vs str): fall back to string
-            var[col] = var[col].astype("string")
-            var.iloc[row_idx, var.columns.get_loc(col)] = pd.array(values).astype("string")
+            var[col] = to_str(var[col], coerce=True)
+            var.iloc[row_idx, var.columns.get_loc(col)] = to_str(pd.Series(values), coerce=True).to_numpy()
     if "index" not in var.columns:
-        var["index"] = pd.Series(pd.NA, index=var.index, dtype="string")
+        var["index"] = na_str(var.index)
     var.iloc[row_idx, var.columns.get_loc("index")] = index_name
     return var
 
@@ -225,7 +225,7 @@ def update_metadata(
             range_parts.append(part)
 
         if var.shape[1] == 0:
-            var[key[i]] = pd.array(np.asarray(var_names, dtype=str), dtype="string")
+            var[key[i]] = to_str(np.asarray(var_names, dtype=str), index=var.index)
         var = _merge_txp_data(var, to_add, row_idx, index_name=i)
 
     adata.var = var
@@ -247,10 +247,10 @@ def update_metadata(
         rng = all_rngs.loc[adata.var_names]
         rng = pd.DataFrame(
             {
-                "seqnames": rng["seqnames"].astype("string").to_numpy(),
+                "seqnames": to_str(rng["seqnames"], coerce=True).to_numpy(),
                 "start": rng["start"].astype("int64").to_numpy(),
                 "end": rng["end"].astype("int64").to_numpy(),
-                "strand": rng["strand"].astype("string").to_numpy(),
+                "strand": to_str(rng["strand"], coerce=True).to_numpy(),
             },
             index=adata.var_names,
         )

@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 
+from ._dtypes import na_str, to_str
 from ._logging import message
 from ._registry import RANGE_COLS
 
@@ -73,14 +74,14 @@ def _gene_ranges(
     rng = var[RANGE_COLS].copy()
     rng["code"] = codes
     grp = rng.groupby("code", sort=True)
-    seqnames = grp["seqnames"].agg(lambda s: s.iloc[0] if s.nunique(dropna=False) == 1 else pd.NA)
-    strand = grp["strand"].agg(lambda s: s.iloc[0] if s.nunique(dropna=False) == 1 else pd.NA)
+    seqnames = grp["seqnames"].agg(lambda s: s.iloc[0] if s.nunique(dropna=False) == 1 else np.nan)
+    strand = grp["strand"].agg(lambda s: s.iloc[0] if s.nunique(dropna=False) == 1 else np.nan)
     out = pd.DataFrame(
         {
-            "seqnames": pd.array(seqnames.to_numpy(), dtype="string"),
+            "seqnames": to_str(seqnames.to_numpy()).to_numpy(),
             "start": pd.array(grp["start"].min().to_numpy(), dtype="Int64"),
             "end": pd.array(grp["end"].max().to_numpy(), dtype="Int64"),
-            "strand": pd.array(strand.to_numpy(), dtype="string"),
+            "strand": to_str(strand.to_numpy()).to_numpy(),
         },
         index=genes,
     )
@@ -94,7 +95,7 @@ def _gene_ranges(
         df = pd.DataFrame({"code": codes, "prop": mean_prop, "tx": var.index, "start": var["start"], "end": var["end"]})
         expressed = df.dropna(subset=["prop"])
         best = expressed.loc[expressed.groupby("code")["prop"].idxmax()]
-        isoform = pd.Series(pd.NA, index=genes, dtype="string")
+        isoform = na_str(genes)
         max_prop = pd.Series(np.nan, index=genes)
         idx = genes[best["code"].to_numpy()]
         isoform[idx] = best["tx"].to_numpy()
@@ -209,7 +210,7 @@ def summarize_to_gene(
     order = np.argsort(codes, kind="stable")
     bounds = np.searchsorted(codes[order], np.arange(len(genes) + 1))
     tx_ids = [",".join(tx_names[order[bounds[g] : bounds[g + 1]]]) for g in range(len(genes))]
-    var = pd.DataFrame({"tx_ids": pd.array(tx_ids, dtype="string")}, index=genes)
+    var = pd.DataFrame({"tx_ids": to_str(tx_ids).to_numpy()}, index=genes)
 
     if all(c in sub.var.columns for c in RANGE_COLS):
         message(f"assign_ranges='{assign_ranges}': gene ranges assigned by "

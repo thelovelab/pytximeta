@@ -21,8 +21,18 @@ dependencies = [
   "scipy>=1.13",
 ]
 
+[project.urls]
+Documentation = "https://pytximeta.readthedocs.io/"
+Source = "https://github.com/thelovelab/pytximeta"
+Issues = "https://github.com/thelovelab/pytximeta/issues"
+
 [project.optional-dependencies]
-test = ["pytest>=8", "pydeseq2"]
+test = ["pytest>=8", "pydeseq2>=0.5; python_version >= '3.12'"]
+doc = [
+  "scverse-doc[full]>=0.4",
+  "sphinx>=8",
+  "sphinx-autodoc-typehints",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pytximeta"]
