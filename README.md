@@ -59,6 +59,18 @@ dds.deseq2()
 For salmon, digests of the sub-indices come from a JSON written at index time:
 `tm.import_data(coldata, type="salmon", mixed_digest="mixed_ref_digests.json")`.
 
+## Built on pytximport
+
+pytximeta builds on [pytximport](https://pytximport.complextissue.com), the Python
+implementation of tximport, which it uses to read quantification files. The lead developer
+of pytximport is Malte Kuehl, with Milagros N. Wong, Nicola Wanner, Stefan Bonn and Victor G. Puelles
+([GitHub](https://github.com/complextissue/pytximport)). If you use pytximeta, please also
+cite pytximport:
+
+> Kuehl M, Wong MN, Wanner N, Bonn S, Puelles VG (2024). Gene count estimation with
+> pytximport enables reproducible analysis of bulk RNA sequencing data in Python.
+> *Bioinformatics*, btae700. [doi:10.1093/bioinformatics/btae700](https://doi.org/10.1093/bioinformatics/btae700)
+
 ## Data layout
 
 - `X`: counts (samples x transcripts or genes); `layers["abundance"]`, `layers["length"]`

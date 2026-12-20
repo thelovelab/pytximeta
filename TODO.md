@@ -35,7 +35,8 @@ Set up with `scverse-doc` (as in PyDESeq2): `docs/`, `.readthedocs.yaml`, and th
   - a docs build that treats warnings as errors
 - [ ] CI for the real-data/network tests. These need tximportData's oarfish files: either fetch the files from Bioconductor git in CI, or use the hosted example dataset above. Run them weekly or on manual trigger, with the GTF cached.
 - [ ] `ruff` + pre-commit; type checking.
-- [ ] Version from git tags (`hatch-vcs`); release to PyPI, then bioconda.
+- [x] Version from git tags (`hatch-vcs`).
+- [ ] First release: date the "Unreleased" section of `CHANGELOG.md`, tag `v0.1.0`, publish to PyPI (then bioconda).
 - [ ] `CITATION.cff`, pointing to the tximeta paper.
 
 ## Verification against R

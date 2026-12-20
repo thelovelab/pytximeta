@@ -1,10 +1,10 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
 name = "pytximeta"
-version = "0.1.0.dev0"
+dynamic = ["version"]
 description = "Python port of tximeta: import transcript quantification with automatic reference identification and metadata, as AnnData (PyDESeq2-compatible)."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -33,6 +33,9 @@ doc = [
   "sphinx>=8",
   "sphinx-autodoc-typehints",
 ]
+
+[tool.hatch.version]
+source = "vcs"  # version from git tags (e.g. v0.1.0); untagged commits get .devN versions
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pytximeta"]

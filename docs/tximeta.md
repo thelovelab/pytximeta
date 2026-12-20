@@ -1,6 +1,8 @@
 # Relation to tximeta
 
-pytximeta ports tximeta's workflow for mixed reference sets. Its results agree with
+pytximeta ports tximeta's workflow for mixed reference sets. Where tximeta calls tximport to read
+quantification files, pytximeta calls {func}`pytximport.tximport` (see
+[Built on pytximport](index.md#built-on-pytximport)). Its results agree with
 tximeta and tximport (to about 1e-13 for gene-level summaries on the tximportData oarfish
 example).
 

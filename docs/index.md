@@ -3,7 +3,8 @@
 pytximeta imports transcript quantification from oarfish and salmon, identifies the
 reference transcriptome from its sequence digest, and attaches transcript metadata and
 ranges. It is a partial Python port of the Bioconductor package
-[tximeta](https://bioconductor.org/packages/tximeta). Results are
+[tximeta](https://bioconductor.org/packages/tximeta). Reading of quantification files is done by
+[pytximport](https://pytximport.complextissue.com). Results are
 {class}`~anndata.AnnData` objects, ready for [PyDESeq2](https://pydeseq2.readthedocs.io).
 
 The port covers tximeta's workflow for **mixed reference sets**: an `annotated`
@@ -55,6 +56,18 @@ How digests are matched, and where metadata is stored.
 Read the source, report a bug, or open a pull request.
 :::
 ::::
+
+## Built on pytximport
+
+pytximeta builds on [pytximport](https://pytximport.complextissue.com), the Python
+implementation of tximport, which it uses to read quantification files. The lead developer
+of pytximport is Malte Kuehl, with Milagros N. Wong, Nicola Wanner, Stefan Bonn and Victor G. Puelles
+([GitHub](https://github.com/complextissue/pytximport)). If you use pytximeta, please also
+cite pytximport:
+
+> Kuehl M, Wong MN, Wanner N, Bonn S, Puelles VG (2024). Gene count estimation with
+> pytximport enables reproducible analysis of bulk RNA sequencing data in Python.
+> *Bioinformatics*, btae700. [doi:10.1093/bioinformatics/btae700](https://doi.org/10.1093/bioinformatics/btae700)
 
 ```{toctree}
 :caption: Getting started
