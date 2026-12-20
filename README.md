@@ -1,8 +1,9 @@
 # pytximeta
 
 [![test](https://github.com/thelovelab/pytximeta/actions/workflows/test.yaml/badge.svg)](https://github.com/thelovelab/pytximeta/actions/workflows/test.yaml)
+[![docs](https://readthedocs.org/projects/pytximeta/badge/?version=latest)](https://pytximeta.readthedocs.io)
 
-Documentation: <https://pytximeta.readthedocs.io> (once the Read the Docs project is set up).
+Documentation: <https://pytximeta.readthedocs.io>
 
 A partial Python port of [tximeta](https://github.com/thelovelab/tximeta): import
 transcript quantification, identify the reference transcriptome by its sequence digest,

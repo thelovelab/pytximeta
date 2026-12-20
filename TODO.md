@@ -25,7 +25,7 @@
 
 ## Docs (Read the Docs)
 Set up with `scverse-doc` (as in PyDESeq2): `docs/`, `.readthedocs.yaml`, and the `doc` extra. The tutorial (`docs/tutorial.ipynb`) is committed with its outputs, because Read the Docs doesn't execute notebooks. Re-run it with `python dev/make_tutorial.py` when the API changes.
-- [ ] Import `thelovelab/pytximeta` on readthedocs.org, turn on PR preview builds, and add a docs badge to the README.
+- [x] Import `thelovelab/pytximeta` on readthedocs.org and add a docs badge to the README.
 - [ ] Optional: host a small example dataset (e.g. on Zenodo), so the tutorial can run anywhere and be executed in the docs build.
 - [ ] Add a logo/favicon (`docs/_static`) and social cards.
 
