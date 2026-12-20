@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytximeta"
+version = "0.1.0.dev0"
+description = "Python port of tximeta: import transcript quantification with automatic reference identification and metadata, as AnnData (PyDESeq2-compatible)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Michael Love" }]
+dependencies = [
+  "anndata>=0.11",
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "platformdirs>=4",
+  "pyarrow>=15",
+  "pytximport>=0.13",
+  "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pydeseq2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pytximeta"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: tests that download reference annotation (deselect with -m 'not network')"]
+addopts = "-m 'not network'"
