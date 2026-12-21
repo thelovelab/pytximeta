@@ -7,17 +7,17 @@ name = "pytximeta"
 dynamic = ["version"]
 description = "Python port of tximeta: import transcript quantification with automatic reference identification and metadata, as AnnData (PyDESeq2-compatible)."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [{ name = "Michael Love" }]
 dependencies = [
   "anndata>=0.11",
-  "numpy>=2.0",
-  "pandas>=2.2",
+  "numpy>=2.3",
+  "pandas>=2.3",
   "platformdirs>=4",
   "pyarrow>=15",
-  "pytximport>=0.13",
+  "pytximport>=0.14",
   "scipy>=1.13",
 ]
 
@@ -27,7 +27,7 @@ Source = "https://github.com/thelovelab/pytximeta"
 Issues = "https://github.com/thelovelab/pytximeta/issues"
 
 [project.optional-dependencies]
-test = ["pytest>=8", "pydeseq2>=0.5; python_version >= '3.12'"]
+test = ["pytest>=8", "pydeseq2>=0.5"]
 doc = [
   "scverse-doc[full]>=0.4",
   "sphinx>=8",

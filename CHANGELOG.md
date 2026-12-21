@@ -12,8 +12,9 @@ under "Unreleased".
   (`make_linked_txome()`, `load_linked_txome()`) and linkedTxpData
   (`make_linked_txp_data()`). linkedTxome JSON files are compatible with tximeta.
 - Quantification files are read through pytximport, with a faster reader for oarfish
-  and salmon files (this also avoids a pytximport error with pandas 3).
+  and salmon files.
 - Gene-level summaries use a sparse transcript-to-gene matrix, and agree with tximport to
   about 1e-13 on the tximportData oarfish example.
+- Requires pytximport 0.14 or newer, and with it Python 3.13, numpy 2.3 and pandas 2.3.
 - Results can be written to h5ad under both pandas 2 and pandas 3.
 - Documentation on Read the Docs, with a tutorial.

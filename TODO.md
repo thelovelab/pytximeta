@@ -1,7 +1,7 @@
 # TODO
 
 ## Upstream
-- [ ] **pytximport: pandas 3 + pyarrow bug.** `read_tsv()` passes `na_filter=False` to the pyarrow engine, which pandas 3 rejects. The report is in `dev/pytximport-issue.md`. pytximeta works around it by passing its own reader through `custom_importer` (`_read_quant` in `src/pytximeta/_import.py`). Keep that reader even after the fix, because it is faster.
+- [x] **pytximport: pandas 3 + pyarrow bug.** Fixed in pytximport 0.14.0, now required (report: `dev/pytximport-issue.md`). pytximeta still passes its own reader through `custom_importer` (`_read_quant` in `src/pytximeta/_import.py`), because it is faster.
 - [ ] **tximeta: `updateMetadata()` returns `gene_id` as a CharacterList.** As a result, a tx2gene table built from it is silently wrong. There are also two related issues: possibly undefined `rowdata` in `updateMetadata()`, and `summarizeToGene()` doesn't accept `updateMetadata()` output. Prompt: `dev/tximeta-fix-prompt.md`. After the fix, re-run the R comparison (see Verification below).
 
 ## Data / registries
@@ -31,7 +31,7 @@ Set up with `scverse-doc` (as in PyDESeq2): `docs/`, `.readthedocs.yaml`, and th
 
 ## Infrastructure
 - [x] GitHub Actions (`.github/workflows/test.yaml`):
-  - offline tests on Python 3.11 + pandas 2, and Python 3.13 + pandas 2 and 3
+  - offline tests on Python 3.13 + pandas 2 and 3
   - a docs build that treats warnings as errors
 - [ ] CI for the real-data/network tests. These need tximportData's oarfish files: either fetch the files from Bioconductor git in CI, or use the hosted example dataset above. Run them weekly or on manual trigger, with the GTF cached.
 - [ ] `ruff` + pre-commit; type checking.

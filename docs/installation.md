@@ -1,6 +1,6 @@
 # Installation
 
-pytximeta requires Python 3.11 or newer. Install the development version from GitHub:
+pytximeta requires Python 3.13 or newer. Install the development version from GitHub:
 
 ```bash
 pip install git+https://github.com/thelovelab/pytximeta.git

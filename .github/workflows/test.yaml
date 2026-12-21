@@ -18,13 +18,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # oldest supported Python, pandas 2
-          - python: "3.11"
-            pandas: "pandas<3"
-          # newest Python, pandas 2 and 3
+          # oldest supported Python, pandas 2 and 3
           - python: "3.13"
             pandas: "pandas<3"
           - python: "3.13"
+            pandas: "pandas>=3"
+          # newest Python, pandas 3
+          - python: "3.14"
             pandas: "pandas>=3"
     steps:
       - uses: actions/checkout@v4
